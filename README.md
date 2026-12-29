@@ -21,8 +21,9 @@ npm run typecheck # cek tipe TypeScript
 
 **Menambah proyek baru ke Arsip Proyek** (`/id/proyek` · `/en/projects`):
 1. Buka `src/content/dictionary.ts`, cari `projects.items`.
-2. Salin salah satu entri, ganti isinya (title, tagline, year, tech, links, image), set `featured: false` kalau tidak ingin tampil di beranda — atau `true` untuk kartu besar di beranda.
-3. Taruh screenshot di `public/images/` (1280×800).
+2. Salin salah satu entri, ganti isinya (title, tagline, description, role, stats, tech, links, image), set `featured: false` kalau tidak ingin tampil di beranda — atau `true` untuk tampil sebagai kartu unggulan.
+3. Tambahkan studi kasusnya di `src/content/cases.ts`: daftarkan slug di `caseSlugs` (dipakai juga oleh sitemap dan tautan proyek berikutnya), lalu isi `caseStudies` untuk `id` dan `en`.
+4. Taruh screenshot di `public/images/` (1280×800).
 
 Halaman lain yang sering diganti:
 
@@ -34,7 +35,7 @@ Halaman lain yang sering diganti:
 | Dokumentasi konten (referensi) | `docs/konten.md` |
 | Glosarium istilah | `CONTEXT.md` |
 
-Halaman tersembunyi **/design-system** adalah katalog visual semua warna, tipografi, dan komponen — berguna saat menambah/mengubah komponen.
+Halaman tersembunyi **/id/design-system** (`/en/design-system`) adalah katalog visual semua warna, tipografi, dan komponen — berguna saat menambah/mengubah komponen.
 
 ## ⚠️ Sebelum link situs disebar — checklist
 
@@ -71,23 +72,26 @@ vercel --prod
 ├── docs/                 # brief, konten (review), sitemap, design system
 ├── public/
 │   ├── images/           # screenshot proyek + foto hero
-│   └── cv.pdf            # ← taruh CV-mu di sini
+│   └── cv.pdf            # CV yang diunduh dari tombol hero
 ├── src/
 │   ├── app/
 │   │   ├── [locale]/     # /id & /en: beranda, [slug] (proyek, design-system),
-│   │   │                 # [slug]/[case] (studi kasus), not-found, opengraph-image
-│   │   ├── globals.css   # design tokens (warna, font, skala)
+│   │   │                 # [slug]/[case] (studi kasus), opengraph-image
+│   │   ├── globals.css   # design tokens (warna, font, skala) + animasi
+│   │   ├── global-not-found.tsx # halaman 404 global dwibahasa + metadata
 │   │   ├── icon.svg      # favicon
 │   │   ├── sitemap.ts / robots.ts
 │   ├── components/       # Navbar, Hero, HeroPortrait, Projects, Archive,
 │   │                     # Catalog, CaseStudy, About, Contact, Footer,
-│   │                     # scribbles, Reveal, LocaleSwap
+│   │                     # NotFound, PaperBackground, PixelCat,
+│   │                     # ReadingProgress, scribbles, Reveal
 │   ├── content/
 │   │   ├── dictionary.ts # ← SEMUA teks antarmuka, dua bahasa
 │   │   └── cases.ts      # isi studi kasus, dua bahasa
 │   ├── lib/
+│   │   ├── fonts.ts      # Public Sans (dipakai layout & global 404)
 │   │   └── metadata.ts   # canonical, hreflang, Open Graph per halaman
-│   └── middleware.ts     # redirect / → /id
+│   └── proxy.ts          # redirect / → /id + header x-pathname (pengganti middleware)
 └── scripts/
     └── proses-foto.py    # crop + hapus latar foto hero
 ```

@@ -6,6 +6,9 @@ import Reveal from "./Reveal";
 
 export default function Archive({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
+  const items = [...dict.projects.items].sort(
+    (a, b) => Number(b.featured) - Number(a.featured)
+  );
   return (
     <section className="pt-10 lg:pt-16">
       <div className="container-site">
@@ -23,9 +26,13 @@ export default function Archive({ locale }: { locale: Locale }) {
           <h1 className="text-title mt-6 text-ink">{dict.archive.heading}</h1>
           <p className="text-desc mt-4 max-w-[520px] text-muted">{dict.archive.intro}</p>
         </Reveal>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {dict.projects.items.map((project, index) => (
-            <Reveal key={project.title} delay={(index % 2) * 0.1} className="h-full">
+        <div className="mt-12 flex flex-wrap items-stretch justify-center gap-8">
+          {items.map((project, index) => (
+            <Reveal
+              key={project.title}
+              delay={(index % 2) * 0.1}
+              className="w-full sm:w-[calc(50%_-_1rem)] lg:w-[calc((100%_-_4rem)/3)]"
+            >
               <article
                 className={`group sticker flex h-full flex-col overflow-hidden bg-white ${
                   index % 2 === 0 ? "[--tilt:-0.5deg]" : "[--tilt:0.6deg]"
@@ -38,6 +45,8 @@ export default function Archive({ locale }: { locale: Locale }) {
                     alt={project.imageAlt}
                     width={1280}
                     height={800}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : undefined}
                     sizes="(min-width: 1300px) 355px, (min-width: 1024px) calc(33.3333vw - 78.667px), (min-width: 992px) calc(50vw - 102px), (min-width: 640px) calc(50vw - 66px), (min-width: 480px) calc(100vw - 100px), calc(100vw - 40px)"
                     className="project-thumbnail w-full transition-transform duration-300 group-hover:scale-[1.03]"
                   />
@@ -49,6 +58,8 @@ export default function Archive({ locale }: { locale: Locale }) {
                       alt={project.imageAlt}
                       width={1280}
                       height={800}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      fetchPriority={index === 0 ? "high" : undefined}
                       sizes="(min-width: 1300px) 355px, (min-width: 1024px) calc(33.3333vw - 78.667px), (min-width: 992px) calc(50vw - 102px), (min-width: 640px) calc(50vw - 66px), (min-width: 480px) calc(100vw - 100px), calc(100vw - 40px)"
                       className="w-full"
                     />

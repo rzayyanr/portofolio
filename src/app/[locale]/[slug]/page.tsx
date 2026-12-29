@@ -7,7 +7,7 @@ import {
   locales,
   type Locale,
 } from "@/content/dictionary";
-import { buildMetadata } from "@/lib/metadata";
+import { buildMetadata, buildNotFoundMetadata } from "@/lib/metadata";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Archive from "@/components/Archive";
@@ -20,6 +20,8 @@ function resolveKind(locale: Locale, slug: string): Kind | null {
   if (slug === localizedSlugs[locale].catalog) return "catalog";
   return null;
 }
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -53,7 +55,7 @@ export async function generateMetadata({
       index: false,
     });
   }
-  return {};
+  return buildNotFoundMetadata(locale);
 }
 
 export default async function SlugPage({

@@ -37,7 +37,6 @@ function ProjectCard({ project, index, locale }: CardProps) {
                 alt={project.imageAlt}
                 width={1280}
                 height={800}
-                priority={index === 0}
                 sizes="(min-width: 1300px) 355px, (min-width: 1024px) calc(33.3333vw - 78.667px), (min-width: 992px) calc(50vw - 102px), (min-width: 640px) calc(50vw - 66px), (min-width: 480px) calc(100vw - 100px), calc(100vw - 40px)"
                 className="project-thumbnail w-full transition-transform duration-300 group-hover:scale-[1.03]"
               />
@@ -49,7 +48,6 @@ function ProjectCard({ project, index, locale }: CardProps) {
               alt={project.imageAlt}
               width={1280}
               height={800}
-              priority={index === 0}
               sizes="(min-width: 1300px) 355px, (min-width: 1024px) calc(33.3333vw - 78.667px), (min-width: 992px) calc(50vw - 102px), (min-width: 640px) calc(50vw - 66px), (min-width: 480px) calc(100vw - 100px), calc(100vw - 40px)"
               className="w-full"
             />
@@ -102,14 +100,18 @@ export default function Projects({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const featured = dict.projects.items.filter((project) => project.featured);
   return (
-    <section id="proyek" className="scroll-mt-24">
+    <section id="proyek" className="scroll-mt-32 sm:scroll-mt-24">
       <div className="container-site">
         <Reveal>
           <h2 className="text-title text-ink">{dict.projects.heading}</h2>
         </Reveal>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 flex flex-wrap items-stretch justify-center gap-8">
           {featured.map((project, index) => (
-            <Reveal key={project.title} delay={(index % 3) * 0.08} className="h-full">
+            <Reveal
+              key={project.title}
+              delay={(index % 3) * 0.08}
+              className="w-full sm:w-[calc(50%_-_1rem)] lg:w-[calc((100%_-_4rem)/3)]"
+            >
               <ProjectCard project={project} index={index} locale={locale} />
             </Reveal>
           ))}

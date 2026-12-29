@@ -9,15 +9,24 @@ type Props = {
   caseSlug: CaseSlug;
 };
 
+/** Nama dasar berkas tangkapan layar tiap bagian studi kasus. */
+const caseImageBase: Record<CaseSlug, string> = {
+  "pkm-upnvj": "pkm",
+  capsl: "capsl",
+  luma: "luma",
+  matra: "matra",
+  "mash-studio": "mash-studio",
+  "cti-foundation": "cti-foundation",
+  "pronuts-erp": "pronuts-erp",
+};
+
 /**
  * Potongan tangkapan layar proyek untuk tiap bagian penjelasan. Berkasnya
  * dinamai mengikuti nomor bagian, jadi mengganti gambar cukup dengan
  * menaruh berkas baru dengan nama yang sama di folder images.
  */
-function gambarBagian(caseSlug: CaseSlug, nomor: string): string | null {
-  if (caseSlug === "luma") return `/images/luma-${nomor}.png`;
-  const berkas = caseSlug === "pkm-upnvj" ? "pkm" : "capsl";
-  return `/images/${berkas}-${nomor}.png`;
+function gambarBagian(caseSlug: CaseSlug, nomor: string): string {
+  return `/images/${caseImageBase[caseSlug]}-${nomor}.png`;
 }
 
 export default function CaseStudy({ locale, caseSlug }: Props) {
@@ -49,6 +58,9 @@ export default function CaseStudy({ locale, caseSlug }: Props) {
             </span>
           </h1>
           <p className="text-lead mt-5 max-w-[620px] text-body">{c.tagline}</p>
+          <p className="mt-3 text-[14px] text-muted">
+            {c.year} · {c.role}
+          </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {c.stack.map((item) => (
               <li
@@ -75,7 +87,8 @@ export default function CaseStudy({ locale, caseSlug }: Props) {
               alt={c.imageAlt}
               width={1280}
               height={800}
-              priority
+              loading="eager"
+              fetchPriority="high"
               className="sticker w-full bg-white [--tilt:-0.3deg]"
             />
             <dl className="sticker grid gap-6 bg-btn p-7 [--tilt:0.4deg] sm:grid-cols-3 lg:grid-cols-1">
@@ -170,7 +183,7 @@ export default function CaseStudy({ locale, caseSlug }: Props) {
           );
         })}
 
-        {(c.links.live || c.links.docs) && (
+        {(c.links.live || c.links.github || c.links.docs) && (
           <Reveal className="mt-20">
             <div className="sticker flex flex-wrap items-center gap-5 bg-btn p-7">
               {c.links.live && (
@@ -181,6 +194,16 @@ export default function CaseStudy({ locale, caseSlug }: Props) {
                   className="rounded-full bg-white px-6 py-3 text-[15px] font-bold text-ink transition-colors hover:bg-btn-hover"
                 >
                   {c.links.live.label}
+                </a>
+              )}
+              {c.links.github && (
+                <a
+                  href={c.links.github.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[15px] font-semibold text-accent-dark transition-colors hover:text-[#004a94] hover:underline"
+                >
+                  {dict.projects.githubLabel}
                 </a>
               )}
               {c.links.docs && (

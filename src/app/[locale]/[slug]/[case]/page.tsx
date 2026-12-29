@@ -6,7 +6,7 @@ import {
   locales,
   type Locale,
 } from "@/content/dictionary";
-import { buildMetadata } from "@/lib/metadata";
+import { buildMetadata, buildNotFoundMetadata } from "@/lib/metadata";
 import { caseStudies, caseSlugs, type CaseSlug } from "@/content/cases";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -20,6 +20,8 @@ function resolveCase(locale: Locale, slug: string, caseSlug: string): CaseSlug |
   if (slug !== localizedSlugs[locale].archive) return null;
   return (caseSlugs as readonly string[]).includes(caseSlug) ? (caseSlug as CaseSlug) : null;
 }
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug, case: caseSlug } = await params;
   if (!isLocale(locale)) return {};
   const resolved = resolveCase(locale, slug, caseSlug);
-  if (!resolved) return {};
+  if (!resolved) return buildNotFoundMetadata(locale);
   const c = caseStudies[resolved][locale];
   return buildMetadata({
     locale,

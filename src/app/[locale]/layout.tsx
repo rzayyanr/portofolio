@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Public_Sans } from "next/font/google";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { getDictionary, isLocale, locales, type Locale } from "@/content/dictionary";
 import { buildMetadata } from "@/lib/metadata";
+import { publicSans } from "@/lib/fonts";
 import PaperBackground from "@/components/PaperBackground";
-
-const publicSans = Public_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-public-sans",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -44,14 +38,12 @@ export default async function LocaleLayout({
   const validLocale: Locale = isLocale(locale) ? locale : "id";
   return (
     <html lang={validLocale} className={publicSans.variable} suppressHydrationWarning>
-      <head>
+      <body>
         {/* Menandai bahwa JS aktif supaya animasi masuk tidak menyembunyikan konten
             ketika JavaScript gagal dimuat. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
-      </head>
-      <body>
+        <Script id="js-flag" strategy="beforeInteractive">
+          {"document.documentElement.classList.add('js')"}
+        </Script>
         <PaperBackground />
         {children}
         {process.env.NEXT_PUBLIC_VERCEL_ENV ? <Analytics /> : null}

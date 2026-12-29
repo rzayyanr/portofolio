@@ -47,7 +47,8 @@ export default function HeroPortrait({ className, alt }: Props) {
         alt={alt}
         width={491}
         height={1100}
-        priority
+        loading="eager"
+        fetchPriority="high"
         className="relative z-10 mx-auto h-auto w-[50%]"
       />
     </div>

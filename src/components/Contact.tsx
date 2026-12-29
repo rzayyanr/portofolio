@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 export default function Contact({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   return (
-    <section id="kontak" className="scroll-mt-24 py-[100px] lg:py-[150px]">
+    <section id="kontak" className="scroll-mt-32 sm:scroll-mt-24 py-[100px] lg:py-[150px]">
       <div className="container-site">
         <Reveal>
           <div className="sticker relative mx-auto max-w-[820px] bg-white px-7 py-12 text-center [--tilt:0.2deg] sm:px-10 lg:py-16">

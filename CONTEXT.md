@@ -5,7 +5,7 @@ Situs portofolio satu halaman dwibahasa (Indonesia/Inggris) yang memamerkan proy
 ## Language
 
 **Proyek Unggulan**:
-Proyek dengan cerita mendalam yang tampil di beranda — deskripsi, peran, statistik, dan tautan.
+Proyek pilihan yang tampil sebagai kartu di beranda dan punya Studi Kasus berisi peran, statistik, serta tautan.
 _Avoid_: proyek utama, proyek besar
 
 **Arsip Proyek**:
